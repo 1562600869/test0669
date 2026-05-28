@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>员工满意度调研系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            color: #666;
+        }
+
+        .nav-tab:hover {
+            background: #e8ecf1;
+        }
+
+        .nav-tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .btn-secondary {
+            background: #718096;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .question-item {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .question-type {
+            font-size: 12px;
+            padding: 4px 8px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .option-item {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .option-item input {
+            flex: 1;
+        }
+
+        .survey-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .survey-item:last-child {
+            border-bottom: none;
+        }
+
+        .survey-info h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .survey-info p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .survey-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-open {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-closed {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .survey-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #feb2b2;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            background: #f3f4f6;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .stat-bar {
+            background: #e2e8f0;
+            border-radius: 4px;
+            height: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .stat-bar-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .stat-option {
+            margin-bottom: 12px;
+        }
+
+        .stat-option-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .text-answer {
+            background: #f9fafb;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stats-total {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .stats-total strong {
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .question-block {
+            margin-bottom: 24px;
+        }
+
+        .question-block h4 {
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .back-btn {
+            margin-bottom: 20px;
+        }
+
+        .add-question-btn {
+            margin-top: 10px;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .link-display {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .link-display input {
+            flex: 1;
+            background: #f3f4f6;
+        }
+
+        .copy-btn {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+
+            header {
+                padding: 20px 15px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .survey-item {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .survey-actions {
+                width: 100%;
+            }
+
+            .survey-actions .btn {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 员工满意度调研系统</h1>
+            <p>轻松创建问卷，高效收集反馈</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-view="list">📋 问卷列表</button>
+            <button class="nav-tab" data-view="create">➕ 创建问卷</button>
+        </div>
+
+        <div id="view-list">
+            <div class="card">
+                <h2>问卷列表</h2>
+                <div id="survey-list"></div>
+            </div>
+        </div>
+
+        <div id="view-create" class="hidden">
+            <div class="card">
+                <h2>创建新问卷</h2>
+                <div class="form-group">
+                    <label>问卷名称 *</label>
+                    <input type="text" id="survey-name" placeholder="例如：2024年员工满意度调研">
+                </div>
+                <div class="form-group">
+                    <label>问卷说明</label>
+                    <textarea id="survey-desc" placeholder="请简要说明本次调研的目的和填写要求..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>问题列表</label>
+                    <div id="questions-container"></div>
+                    <button class="btn btn-secondary btn-sm add-question-btn" onclick="addQuestion()">
+                        ➕ 添加问题
+                    </button>
+                </div>
+                <button class="btn btn-primary" onclick="createSurvey()">✅ 创建问卷</button>
+            </div>
+        </div>
+
+        <div id="view-fill" class="hidden">
+            <button class="btn btn-secondary btn-sm back-btn" onclick="showView('list')">← 返回列表</button>
+            <div class="card">
+                <h2 id="fill-title"></h2>
+                <p id="fill-desc" style="color: #666; margin-bottom: 20px;"></p>
+                <div id="fill-survey-closed" class="alert alert-error hidden">
+                    ❌ 该问卷已关闭，无法提交
+                </div>
+                <div class="form-group">
+                    <label>您的姓名 *</label>
+                    <input type="text" id="employee-name" placeholder="请输入您的姓名">
+                </div>
+                <div id="fill-questions"></div>
+                <button class="btn btn-primary" id="submit-btn" onclick="submitSurvey()">📤 提交问卷</button>
+            </div>
+        </div>
+
+        <div id="view-stats" class="hidden">
+            <button class="btn btn-secondary btn-sm back-btn" onclick="showView('list')">← 返回列表</button>
+            <div class="card">
+                <div class="stats-header">
+                    <h2 id="stats-title"></h2>
+                    <div class="stats-total">
+                        提交人数：<strong id="stats-total">0</strong>
+                    </div>
+                </div>
+                <div id="stats-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="link-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>🔗 问卷填写链接</h3>
+            <p style="color: #666; margin-bottom: 10px;">将以下链接分享给员工填写：</p>
+            <div class="link-display">
+                <input type="text" id="share-link" readonly>
+                <button class="btn btn-primary btn-sm copy-btn" onclick="copyLink()">📋 复制</button>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let questionCount = 0;
+        let currentSurveyId = null;
+        let currentQuestions = [];
+
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                showView(this.dataset.view);
+            });
+        });
+
+        function showView(view) {
+            document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById('view-' + view).classList.remove('hidden');
+            if (view === 'list') {
+                loadSurveyList();
+            } else if (view === 'create') {
+                resetCreateForm();
+            }
+        }
+
+        function resetCreateForm() {
+            document.getElementById('survey-name').value = '';
+            document.getElementById('survey-desc').value = '';
+            document.getElementById('questions-container').innerHTML = '';
+            questionCount = 0;
+        }
+
+        function addQuestion() {
+            questionCount++;
+            const container = document.getElementById('questions-container');
+            const div = document.createElement('div');
+            div.className = 'question-item';
+            div.id = 'question-' + questionCount;
+            div.innerHTML = `
+                <div class="question-header">
+                    <span style="font-weight: 500;">问题 ${questionCount}</span>
+                    <button class="btn btn-danger btn-sm" onclick="removeQuestion(${questionCount})">🗑️ 删除</button>
+                </div>
+                <div class="form-group">
+                    <label>问题类型</label>
+                    <select onchange="updateQuestionType(${questionCount}, this.value)">
+                        <option value="radio">单选题</option>
+                        <option value="checkbox">多选题</option>
+                        <option value="text">文本题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>问题内容 *</label>
+                    <input type="text" class="question-title" placeholder="请输入问题内容...">
+                </div>
+                <div class="options-container">
+                    <div class="form-group">
+                        <label>选项列表</label>
+                        <div class="options-list"></div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="addOption(${questionCount})">➕ 添加选项</button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(div);
+            addOption(questionCount);
+            addOption(questionCount);
+        }
+
+        function updateQuestionType(qid, type) {
+            const qDiv = document.getElementById('question-' + qid);
+            const optContainer = qDiv.querySelector('.options-container');
+            if (type === 'text') {
+                optContainer.classList.add('hidden');
+            } else {
+                optContainer.classList.remove('hidden');
+            }
+        }
+
+        function addOption(qid) {
+            const qDiv = document.getElementById('question-' + qid);
+            const optionsList = qDiv.querySelector('.options-list');
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option-item';
+            optDiv.innerHTML = `
+                <input type="text" class="option-text" placeholder="选项内容">
+                <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>
+            `;
+            optionsList.appendChild(optDiv);
+        }
+
+        function removeQuestion(qid) {
+            document.getElementById('question-' + qid).remove();
+        }
+
+        function createSurvey() {
+            const name = document.getElementById('survey-name').value.trim();
+            const desc = document.getElementById('survey-desc').value.trim();
+
+            if (!name) {
+                alert('请输入问卷名称');
+                return;
+            }
+
+            const questionItems = document.querySelectorAll('.question-item');
+            if (questionItems.length === 0) {
+                alert('请至少添加一个问题');
+                return;
+            }
+
+            const questions = [];
+            for (const item of questionItems) {
+                const type = item.querySelector('select').value;
+                const title = item.querySelector('.question-title').value.trim();
+
+                if (!title) {
+                    alert('请填写所有问题内容');
+                    return;
+                }
+
+                const q = { type, title, options: [] };
+
+                if (type !== 'text') {
+                    const opts = item.querySelectorAll('.option-text');
+                    for (const opt of opts) {
+                        const text = opt.value.trim();
+                        if (!text) {
+                            alert('请填写所有选项内容');
+                            return;
+                        }
+                        q.options.push({ text });
+                    }
+                    if (q.options.length < 2) {
+                        alert('选择题至少需要2个选项');
+                        return;
+                    }
+                }
+
+                questions.push(q);
+            }
+
+            fetch('/api/surveys', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, description: desc, questions })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('问卷创建成功！');
+                showLinkModal(data.id);
+                showView('list');
+            })
+            .catch(err => alert('创建失败：' + err));
+        }
+
+        function loadSurveyList() {
+            const container = document.getElementById('survey-list');
+            container.innerHTML = '<div class="loading">加载中...</div>';
+
+            fetch('/api/surveys')
+                .then(res => res.json())
+                .then(surveys => {
+                    if (surveys.length === 0) {
+                        container.innerHTML = '<div style="text-align: center; padding: 40px; color: #888;">暂无问卷，点击"创建问卷"开始创建</div>';
+                        return;
+                    }
+
+                    container.innerHTML = '';
+                    for (const s of surveys) {
+                        const div = document.createElement('div');
+                        div.className = 'survey-item';
+                        const date = new Date(s.created_at);
+                        div.innerHTML = `
+                            <div class="survey-info">
+                                <h3>${escapeHtml(s.name)}</h3>
+                                <p>${escapeHtml(s.description || '暂无描述')}</p>
+                                <div class="survey-meta">
+                                    <span class="status-badge status-${s.status}">${s.status === 'open' ? '进行中' : '已关闭'}</span>
+                                    <span>📅 ${date.toLocaleDateString('zh-CN')}</span>
+                                </div>
+                            </div>
+                            <div class="survey-actions">
+                                <button class="btn btn-primary btn-sm" onclick="showLinkModal(${s.id})">🔗 分享链接</button>
+                                <button class="btn btn-success btn-sm" onclick="showFillView(${s.id})">✏️ 填写</button>
+                                <button class="btn btn-secondary btn-sm" onclick="showStatsView(${s.id})">📊 统计</button>
+                                ${s.status === 'open' ? `<button class="btn btn-danger btn-sm" onclick="closeSurvey(${s.id})">🔒 关闭</button>` : ''}
+                            </div>
+                        `;
+                        container.appendChild(div);
+                    }
+                })
+                .catch(err => {
+                    container.innerHTML = '<div class="alert alert-error">加载失败：' + err + '</div>';
+                });
+        }
+
+        function showLinkModal(surveyId) {
+            const link = window.location.origin + window.location.pathname + '#/fill/' + surveyId;
+            document.getElementById('share-link').value = link;
+            document.getElementById('link-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('link-modal').classList.add('hidden');
+        }
+
+        function copyLink() {
+            const input = document.getElementById('share-link');
+            input.select();
+            document.execCommand('copy');
+            alert('链接已复制到剪贴板！');
+        }
+
+        function showFillView(id) {
+            currentSurveyId = id;
+            document.getElementById('fill-survey-closed').classList.add('hidden');
+            document.getElementById('submit-btn').disabled = false;
+            fetch('/api/surveys/' + id)
+                .then(res => res.json())
+                .then(survey => {
+                    currentQuestions = survey.questions;
+                    document.getElementById('fill-title').textContent = survey.name;
+                    document.getElementById('fill-desc').textContent = survey.description || '';
+                    document.getElementById('employee-name').value = '';
+
+                    if (survey.status === 'closed') {
+                        document.getElementById('fill-survey-closed').classList.remove('hidden');
+                        document.getElementById('submit-btn').disabled = true;
+                    }
+
+                    const container = document.getElementById('fill-questions');
+                    container.innerHTML = '';
+
+                    for (const q of survey.questions) {
+                        const div = document.createElement('div');
+                        div.className = 'question-block';
+                        div.innerHTML = `<h4>${escapeHtml(q.title)}</h4>`;
+
+                        if (q.type === 'radio') {
+                            const group = document.createElement('div');
+                            group.className = 'radio-group';
+                            for (const opt of q.options) {
+                                const label = document.createElement('label');
+                                label.className = 'radio-option';
+                                label.innerHTML = `
+                                    <input type="radio" name="q-${q.id}" value="${opt.id}">
+                                    <span>${escapeHtml(opt.text)}</span>
+                                `;
+                                group.appendChild(label);
+                            }
+                            div.appendChild(group);
+                        } else if (q.type === 'checkbox') {
+                            const group = document.createElement('div');
+                            group.className = 'checkbox-group';
+                            for (const opt of q.options) {
+                                const label = document.createElement('label');
+                                label.className = 'checkbox-option';
+                                label.innerHTML = `
+                                    <input type="checkbox" name="q-${q.id}" value="${opt.id}">
+                                    <span>${escapeHtml(opt.text)}</span>
+                                `;
+                                group.appendChild(label);
+                            }
+                            div.appendChild(group);
+                        } else {
+                            const textarea = document.createElement('textarea');
+                            textarea.name = 'q-' + q.id;
+                            textarea.placeholder = '请输入您的回答...';
+                            div.appendChild(textarea);
+                        }
+
+                        container.appendChild(div);
+                    }
+
+                    showView('fill');
+                })
+                .catch(err => alert('加载失败：' + err));
+        }
+
+        function submitSurvey() {
+            const employeeName = document.getElementById('employee-name').value.trim();
+            if (!employeeName) {
+                alert('请输入您的姓名');
+                return;
+            }
+
+            const answers = {};
+            for (const q of currentQuestions) {
+                if (q.type === 'radio') {
+                    const selected = document.querySelector(`input[name="q-${q.id}"]:checked`);
+                    if (selected) {
+                        answers[q.id] = selected.value;
+                    }
+                } else if (q.type === 'checkbox') {
+                    const selected = document.querySelectorAll(`input[name="q-${q.id}"]:checked`);
+                    const values = Array.from(selected).map(cb => cb.value);
+                    if (values.length > 0) {
+                        answers[q.id] = values.join(',');
+                    }
+                } else {
+                    const textarea = document.querySelector(`textarea[name="q-${q.id}"]`);
+                    if (textarea && textarea.value.trim()) {
+                        answers[q.id] = textarea.value.trim();
+                    }
+                }
+            }
+
+            fetch('/api/surveys/' + currentSurveyId + '/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ employee_name: employeeName, answers })
+            })
+            .then(res => {
+                if (!res.ok) {
+                    return res.text().then(text => Promise.reject(text));
+                }
+                return res.json();
+            })
+            .then(() => {
+                alert('提交成功！感谢您的参与。');
+                showView('list');
+            })
+            .catch(err => {
+                alert('提交失败：' + err);
+            });
+        }
+
+        function showStatsView(id) {
+            currentSurveyId = id;
+            document.getElementById('stats-content').innerHTML = '<div class="loading">加载中...</div>';
+
+            fetch('/api/surveys/' + id + '/stats')
+                .then(res => res.json())
+                .then(stats => {
+                    document.getElementById('stats-title').textContent = stats.survey_name;
+                    document.getElementById('stats-total').textContent = stats.total_responses;
+
+                    const container = document.getElementById('stats-content');
+                    container.innerHTML = '';
+
+                    for (const q of stats.questions) {
+                        const div = document.createElement('div');
+                        div.className = 'question-block';
+                        div.innerHTML = `<h4>${escapeHtml(q.title)} <small style="color: #888; font-weight: normal;">(${q.type === 'radio' ? '单选题' : q.type === 'checkbox' ? '多选题' : '文本题'})</small></h4>`;
+
+                        if (q.type === 'radio' || q.type === 'checkbox') {
+                            for (const opt of q.options) {
+                                const optDiv = document.createElement('div');
+                                optDiv.className = 'stat-option';
+                                optDiv.innerHTML = `
+                                    <div class="stat-option-label">
+                                        <span>${escapeHtml(opt.text)}</span>
+                                        <span>${opt.count} 票 (${opt.percent.toFixed(1)}%)</span>
+                                    </div>
+                                    <div class="stat-bar">
+                                        <div class="stat-bar-fill" style="width: ${opt.percent}%"></div>
+                                        <div class="stat-bar-text">${opt.count} / ${stats.total_responses}</div>
+                                    </div>
+                                `;
+                                div.appendChild(optDiv);
+                            }
+                        } else if (q.type === 'text') {
+                            if (q.text_answers.length === 0) {
+                                div.innerHTML += '<div style="color: #888; padding: 10px;">暂无回答</div>';
+                            } else {
+                                for (const txt of q.text_answers) {
+                                    const txtDiv = document.createElement('div');
+                                    txtDiv.className = 'text-answer';
+                                    txtDiv.textContent = txt;
+                                    div.appendChild(txtDiv);
+                                }
+                            }
+                        }
+
+                        container.appendChild(div);
+                    }
+
+                    showView('stats');
+                })
+                .catch(err => {
+                    document.getElementById('stats-content').innerHTML = '<div class="alert alert-error">加载失败：' + err + '</div>';
+                });
+        }
+
+        function closeSurvey(id) {
+            if (!confirm('确定要关闭此问卷吗？关闭后将无法再提交。')) {
+                return;
+            }
+
+            fetch('/api/surveys/' + id + '/close', {
+                method: 'POST'
+            })
+            .then(res => res.json())
+            .then(() => {
+                alert('问卷已关闭');
+                loadSurveyList();
+            })
+            .catch(err => alert('操作失败：' + err));
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function handleHash() {
+            const hash = window.location.hash;
+            if (hash.startsWith('#/fill/')) {
+                const id = parseInt(hash.substring(7));
+                if (!isNaN(id)) {
+                    showFillView(id);
+                }
+            }
+        }
+
+        window.addEventListener('hashchange', handleHash);
+        handleHash();
+        showView('list');
+    </script>
+</body>
+</html>
